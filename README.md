@@ -1,24 +1,32 @@
-# Statistical-Modeling-for-Property-Valuation
+# Statistical Modeling for Property Valuation
 
-## Explanation:
-This repository contains the R code for a project focused on estimating property prices in Cook County using statistical modeling. The primary goal is to create a regression model using existing housing data to predict prices for new housing data within the same county.
+Predicts residential property prices in **Cook County, Illinois** from historical housing data, then scores a new set of properties with the best model.
 
-## Features:
-### Data Cleaning:
-Handling a large dataset with 60 independent variables.
-Selection of around 20 highly explainable variables.
-Removal of columns with outliers and null values.
-Conversion of categorical columns into factored levels for numerical relevance.
+## Problem
 
-### Variable Selection:
-Utilization of Lasso Regression for variable selection, resulting in an optimal set of approximately 50 variables.
-Distribution analysis and exclusion of skewed columns to streamline regression analysis.
+Assessors and buyers need a consistent, explainable estimate of what a home is worth. This project builds and compares regression models to produce one.
 
-### Modeling:
-Designing a linear regression model with selected variables, achieving an R-Squared value around 80%.
-Validation of model explainability with multiple models, including Linear, Lasso, and Random Forest.
-Selection of Random Forest as the preferred model due to lower Mean Squared Error (MSE) and reasonable computational efficiency.
+## Data preparation
 
-### Prediction:
-Application of the Random Forest model to predict property prices for a new dataset.
-Data cleaning process for the new dataset similar to the original, with imputation for data points lacking sufficient information.
+- Started from roughly 60 candidate variables in the historical Cook County housing data.
+- Removed columns with heavy outliers or missing values, and dropped heavily skewed columns after distribution analysis.
+- Converted categorical columns to factors.
+- Cleaned the new (scoring) dataset the same way, imputing records with missing information.
+
+## Modeling
+
+| Model | Role | Result |
+|---|---|---|
+| Linear regression | Baseline | R² ≈ 0.80 |
+| Lasso regression | Variable selection and regularization | Narrowed the predictor set |
+| Random Forest | Final model | Lowest mean squared error of the three, at reasonable compute cost |
+
+**Random Forest** was selected and used to predict prices for the new properties.
+
+## Tech stack
+
+R · linear regression · Lasso · Random Forest
+
+## Author
+
+**Raj Mehta** · [LinkedIn](https://www.linkedin.com/in/rajmehta1120)
